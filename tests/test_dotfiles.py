@@ -306,11 +306,17 @@ class DotfilesMigrationTests(unittest.TestCase):
         private.write_text('private local config\n')
         unmanaged = self.home / 'unmanaged-link'
         unmanaged.symlink_to('/nix/store/unmanaged-test/config')
+        bat_cache = self.home / '.cache/bat'
+        bat_cache.mkdir(parents=True)
+        (bat_cache / 'metadata.yaml').write_text('bat_version: 0.24.0\n')
         command = ['/bin/bash', str(REPO / 'scripts/migrate-from-nix.sh')]
         preview = self.run_command(command + ['--dry-run'])
         self.assertIn('.config/git/config', preview.stdout)
+        self.assertIn('.cache/bat', preview.stdout)
         self.assertTrue((config / 'git/config').is_symlink())
+        self.assertTrue(bat_cache.exists())
         self.run_command(command + ['--apply'])
+        self.assertFalse(bat_cache.exists())
         self.assertFalse((config / 'git/config').is_symlink())
         self.assertEqual(private.read_text(), 'private local config\n')
         self.assertTrue(unmanaged.is_symlink())
