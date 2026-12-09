@@ -107,9 +107,7 @@
       "Bash(kill:*)",
       "Bash(killall:*)",
       "Bash(launchctl:*)",
-      "Bash(git reset:*)",
       "Bash(git clean:*)",
-      "Bash(git rebase:*)",
       "Bash(nc:*)",
       "Read(id_rsa)",
       "Read(id_ed25519)",
@@ -182,7 +180,9 @@
       "Bash(psql:*)",
       "Bash(mysql:*)",
       "Bash(redis-cli:*)",
-      "Bash(mongo:*)"
+      "Bash(mongo:*)",
+      "Bash(git reset:*)",
+      "Bash(git rebase:*)"
     ]
   },
   "statusLine": {
