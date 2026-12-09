@@ -95,7 +95,8 @@ iTerm2用のplistは`assets/iterm2/`にあります。iTerm2から必要に応�
 
 次のファイルはアプリ自身が書き換えるため、chezmoiの`create_`属性で未作成時だけ配置します。
 
-- `~/.claude/settings.json`: コマンド・ファイル操作のallow / deny、プラグイン、statusline。
+- `~/.claude/settings.json`: コマンド・ファイル操作のallow / ask / deny、プラグイン、statusline。
+  通常の開発コマンドは許可、外部への反映やデータを失う操作は確認、壊滅的な操作と秘密情報は拒否します。
 - `~/.config/herdr/config.toml`: onboarding無効、prefixはCtrl+O、pane_history無効、Hunk連携。
 
 既存ファイルは再適用で上書きしません。Claude Codeの参照用テンプレートは
