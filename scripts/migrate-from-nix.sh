@@ -51,6 +51,16 @@ for relative in \
   .config/environment.d/10-home-manager.conf; do
   backup_link "$relative"
 done
+
+# Home Managerのprograms.batが旧batで生成したキャッシュ。バージョンが変わると全bat呼び出しが失敗する。
+bat_cache="${XDG_CACHE_HOME:-$HOME/.cache}/bat"
+if [ -f "$bat_cache/metadata.yaml" ]; then
+  printf '%s -> %s\n' "$bat_cache" "$backup_dir/bat-cache"
+  if [ "$mode" = --apply ]; then
+    mkdir -p "$backup_dir"
+    mv "$bat_cache" "$backup_dir/bat-cache"
+  fi
+fi
 if [ "$mode" = --dry-run ]; then
   echo '確認後、--applyを付けて実行すると表示したリンクを退避します。'
 else
