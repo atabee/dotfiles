@@ -30,7 +30,8 @@ if [[ "$OSTYPE" == darwin* && -z ${HOMEBREW_PREFIX:-} ]]; then
 fi
 typeset -U path
 if [[ "$OSTYPE" == darwin* && -n ${HOMEBREW_PREFIX:-} ]]; then
-  path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" "$HOMEBREW_PREFIX/opt/rustup/bin" $path)
+  # rustupとtrash-cliはkeg-onlyのためbinを直接PATHへ追加する。
+  path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" "$HOMEBREW_PREFIX/opt/rustup/bin" "$HOMEBREW_PREFIX/opt/trash-cli/bin" $path)
 fi
 if [[ "$OSTYPE" == linux* ]]; then
   path=("$XDG_DATA_HOME/mise/shims" "$XDG_DATA_HOME/dotfiles/bin" $path)
